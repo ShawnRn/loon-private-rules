@@ -10,7 +10,7 @@
 ## 使用方式
 在 Loon 配置文件的 `[Remote Rule]` 中引用：
 ```ini
-https://raw.githubusercontent.com/USERNAME/loon-private-rules/main/rules/ChinaAppsDirect.list, policy=🎯 直连, tag=国内App直连, enabled=true
+https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/ChinaAppsDirect.list, policy=🎯 直连, tag=国内App直连, enabled=true
 ```
 
 如果仓库是私有仓库，需要使用 GitHub Personal Access Token 或 GitHub Raw 私有访问方案。
@@ -28,7 +28,7 @@ DOMAIN-SUFFIX,xhscdn.com
 ```ini
 [Remote Rule]
 # 高频国内 App 直连兜底，优先级最高
-https://raw.githubusercontent.com/USERNAME/loon-private-rules/main/rules/ChinaAppsDirect.list, policy=🎯 直连, tag=国内App直连, enabled=true
+https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/ChinaAppsDirect.list, policy=🎯 直连, tag=国内App直连, enabled=true
 
 # 其他第三方规则
 # ChinaMax / Proxy / Apple / Google 等
