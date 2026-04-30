@@ -1,0 +1,16 @@
+# 国内常见 CDN / 云服务
+# 仅加入明确主要用于国内业务的 CDN，避免误伤国际服务
+DOMAIN-SUFFIX,qiniu.com
+DOMAIN-SUFFIX,qiniucdn.com
+DOMAIN-SUFFIX,clouddn.com
+DOMAIN-SUFFIX,upyun.com
+DOMAIN-SUFFIX,ksyun.com
+DOMAIN-SUFFIX,ksyuncdn.com
+DOMAIN-SUFFIX,wangsu.com
+DOMAIN-SUFFIX,chinanetcenter.com
+DOMAIN-SUFFIX,cdn20.com
+DOMAIN-SUFFIX,kunluncan.com
+DOMAIN-SUFFIX,kunlungr.com
+DOMAIN-SUFFIX,baidubce.com
+DOMAIN-SUFFIX,bdstatic.com
+DOMAIN-SUFFIX,bdimg.com
