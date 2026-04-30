@@ -16,7 +16,48 @@
 
 - **`AGENTS.md` & `.agents/`**：AI 工作域配置（Vibe-Coding）。包含技能定义（skills）与工作流（workflow），指导 AI 如何标准化地迭代规则集。
 
-## 2. 规则文件语法与设计哲学
+## 2. 规则文件 Raw URL 参考
+
+仓库地址：`https://github.com/ShawnRn/loon-private-rules`
+
+以下是每个规则文件对应的 GitHub Raw URL（可直接用于 Loon `[Remote Rule]` 引用）：
+
+| 文件 | 说明 | Raw URL |
+|------|------|---------|
+| `ChinaAppsDirect.list` | 核心总表（推荐引用） | `https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/ChinaAppsDirect.list` |
+| `XiaoHongShu.list` | 小红书 / RED | `https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/XiaoHongShu.list` |
+| `WeChat.list` | 微信 / 腾讯 | `https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/WeChat.list` |
+| `BiliBili.list` | 哔哩哔哩 | `https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/BiliBili.list` |
+| `ByteDance.list` | 抖音 / 字节跳动 | `https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/ByteDance.list` |
+| `Ali.list` | 阿里 / 淘宝 / 支付宝 / 高德 | `https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/Ali.list` |
+| `JD.list` | 京东 | `https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/JD.list` |
+| `Meituan.list` | 美团 / 大众点评 / 猫眼 | `https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/Meituan.list` |
+| `CDNDirect.list` | 国内通用 CDN / 云服务 | `https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/CDNDirect.list` |
+
+### Loon `[Remote Rule]` 引用配置
+
+只引用总表（推荐大多数用户）：
+```ini
+[Remote Rule]
+https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/ChinaAppsDirect.list, policy=🎯 直连, tag=国内App直连, enabled=true
+```
+
+按 App 单独引用（高阶用法）：
+```ini
+[Remote Rule]
+https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/XiaoHongShu.list, policy=🎯 直连, tag=小红书, enabled=true
+https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/WeChat.list, policy=🎯 直连, tag=微信, enabled=true
+https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/BiliBili.list, policy=🎯 直连, tag=B站, enabled=true
+https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/ByteDance.list, policy=🎯 直连, tag=字节跳动, enabled=true
+https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/Ali.list, policy=🎯 直连, tag=阿里系, enabled=true
+https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/JD.list, policy=🎯 直连, tag=京东, enabled=true
+https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/Meituan.list, policy=🎯 直连, tag=美团, enabled=true
+https://raw.githubusercontent.com/ShawnRn/loon-private-rules/main/rules/CDNDirect.list, policy=🎯 直连, tag=国内CDN, enabled=true
+```
+
+> **注意**：本仓库为 Public 仓库，上述 Raw URL 可被 Loon 直接拉取，无需 Token。
+
+## 3. 规则文件语法与设计哲学
 
 在 Loon 中，远程规则集可以自带策略，也可以不带策略。**本仓库采用了「纯域名集」的无状态设计**：
 
@@ -30,7 +71,7 @@
   2. **`DOMAIN-KEYWORD` (关键字匹配)**：**极少使用**。只有在特征极其明显、绝对不会误伤国际域名时才使用（如 `xhscdn`）。否则极易导致误直连。
   3. **`IP-CIDR` / `IP-CIDR6`**：**原则上不使用**。国内 CDN 的 IP 调度极其复杂且动态变化，静态 IP 规则维护成本极高，超出轻量兜底的设计初衷。
 
-## 3. 本仓库解决的痛点与协同原理
+## 4. 本仓库解决的痛点与协同原理
 
 理解本仓库存在的意义，有助于你在排查问题时做出更准确的决策。
 
@@ -43,7 +84,7 @@ Loon 用户通常会在主配置末尾使用 `GEOIP,CN,🎯 直连` 和 `FINAL,�
 2. **拦截**：当小红书发出 `xhscdn.com` 请求时，即便 DNS 还未返回 IP，Loon 也能凭借 `DOMAIN-SUFFIX` 规则立刻拦截请求。
 3. **强制直连**：由于用户引用时指定了 `policy=🎯 直连`，该请求将绕过后续所有的 IP 验证和 `FINAL` 漏斗，直接发起本地连接，从而实现秒开。
 
-## 4. Agent 日常维护建议
+## 5. Agent 日常维护建议
 
 当用户提出需求时，请基于以上原理进行判断：
 - 拿到报错域名后，先辨别它是否真的是纯国内服务。
